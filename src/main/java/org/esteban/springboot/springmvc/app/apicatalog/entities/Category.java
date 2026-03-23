@@ -1,20 +1,21 @@
 package org.esteban.springboot.springmvc.app.apicatalog.entities;
 
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "categories")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Category {
@@ -31,11 +32,8 @@ public class Category {
     @Size(max = 500)
     private String description;
 
-
-
     // CascadeType.ALL: If a category is deleted, their products deleted too
     // fetch = LAZY: The products doesn´t load automatically (better performance)
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JsonManagedReference  // avoid infinity in JSON
     private List<Product> products = new ArrayList<>();
 }
